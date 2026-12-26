@@ -1,0 +1,22 @@
+* {
+  font-family: "JetBrains Mono";
+  font-size: 13px;
+}
+
+window#waybar {
+  background: rgba(30, 30, 46, 0.9);
+  color: #cdd6f4;
+}
+
+#clock {
+  padding: 0 10px;
+  color: #f9e2af;
+}
+
+#battery.warning {
+  color: #fab387;
+}
+
+#battery.critical {
+  color: #f38ba8;
+}

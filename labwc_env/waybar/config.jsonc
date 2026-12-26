@@ -1,0 +1,53 @@
+/* 
+============================================= 
+= Configuration de la barre d'état (waybar) =
+=============================================
+*/
+
+{
+    // === COMPORTEMENT GENERAL DE LA BARRE ===
+    // Affichage de la barre devant les fenêtres (derrière = 'bottom')
+    "layer": "top", 
+    // Position de la barre (top, bottom, left, right)
+    "position": "top",
+    // Hauteur de la barre (vide = valeur dynamique)
+    "height": 30,
+    // Modules affichés à gauche
+    "modules-left": ["sway/workspaces", "sway/mode"],
+    // Modules affichés au centre 
+    "modules-center": ["sway/window"],
+    // Modules affichés à droite
+    "modules-right": ["battery", "clock"],
+    // Barre masquée (true = masquée au démarrage)
+    "start_hidden": false,
+    // Bloc central au milieu de la barre (false = centre dans l'espace disponible)
+    "fixed-center": true,
+
+    // === MODULES ===
+    // Espaces de travail
+    "sway/workspaces": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "persistent-workspaces": {
+            "*": 5
+        }
+    },
+    "sway/window": {
+        "max-length": 50
+    },
+    // Batterie
+    "battery": {
+        "interval": 60,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}%",
+    },
+    // Horloge/calendrier
+    "clock": {
+    "format": "{:%I:%M %p}",
+    "format-alt": "{:%Y-%m-%d}",
+    "tooltip-format": "{calendar}"
+    },
+}
