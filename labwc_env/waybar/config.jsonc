@@ -24,7 +24,8 @@
     "fixed-center": true,
 
     // === MODULES ===
-    // Espaces de travail
+    
+    // == Espaces de travail ==
     "sway/workspaces": {
         "format": "{icon}",
         "on-click": "activate",
@@ -35,16 +36,45 @@
     "sway/window": {
         "max-length": 50
     },
-    // Batterie
+
+    // == Batterie ==
     "battery": {
+        // Interval auquel les informations sont interrogées (en secondes)
         "interval": 60,
+        // Pour une estimation moins fluctuante du temps restant au niveau de l'autonomie
+        "smooth-power": true,
+        // Etat selon pourcentage de charge
         "states": {
             "warning": 30,
             "critical": 15
         },
-        "format": "{capacity}%",
+        // Notifications selon état
+        "events": {
+            "on-discharging-warning": "notify-send -u normal 'Batterie faible'",
+            "on-discharging-critical": "notify-send -u critical 'Niveau de batterie très faible !'",
+            "on-charging-100": "notify-send -u normal 'Batterie à 100%'",
+            "on-discharging": "notify-send -u normal 'Batterie en décharge'",
+            "on-charging": "notify-send -u normal 'Batterie en charge'"
+        },
+        // Affichage (dans la barre et info-bulle)
+        "format": "{icon}{capacity}%",
+        "tooltip": true,
+        "format-time": "{H}h {m}mn",
+        // Affichage icône selon état de la batterie
+        "format-icons": {
+            "default": "🔋",
+            "charging": "⚡",
+            "warning": "⚠️",
+            "critical": "🪫"
+        },
+        // Info-bulle selon état de la batterie
+        "tooltip-format-charging": "Charge complète dans {time}",
+        "tooltip-format-discharging": "Autonomie restante : {time}",
+        "tooltip-format-full": "Batterie pleine",
+        "tooltip-format-plugged": "Sur secteur ({capacity} %)"
     },
-    // Horloge/calendrier
+
+    // == Horloge/calendrier ==
     "clock": {
     "format": "{:%I:%M %p}",
     "format-alt": "{:%Y-%m-%d}",
