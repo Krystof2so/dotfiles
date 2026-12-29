@@ -17,7 +17,7 @@
     // Modules affichés au centre 
     "modules-center": ["sway/window"],
     // Modules affichés à droite
-    "modules-right": ["battery", "clock"],
+    "modules-right": ["network", "battery", "clock"],
     // Barre masquée (true = masquée au démarrage)
     "start_hidden": false,
     // Bloc central au milieu de la barre (false = centre dans l'espace disponible)
@@ -37,6 +37,24 @@
         "max-length": 50
     },
 
+    // == Module réseau ==
+    "network": {
+        // Interface : n'importe quelle interface wifi
+        "interface": "wl*",
+        // Interval auquel les information sont interrogées (en secondes)
+        "interval": 60,
+        // Gestion de l'affichage (icône, nom réseau, selon état)
+        "format-wifi": "{icon}{signalStrength}% ",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "format-ethernet": "󰈀  {ifname}",
+        "format-linked": "󰈀  {ifname} (sans IP)",
+        "format-disconnected": "󰤮 Déconnecté",
+        // info-bulle
+        "tooltip-format": "{ifname}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "max-length": 30
+    },
+
     // == Batterie ==
     "battery": {
         // Interval auquel les informations sont interrogées (en secondes)
@@ -53,11 +71,11 @@
             "on-discharging-warning": "notify-send -u normal 'Batterie faible'",
             "on-discharging-critical": "notify-send -u critical 'Niveau de batterie très faible !'",
             "on-charging-100": "notify-send -u normal 'Batterie à 100%'",
-            "on-discharging": "notify-send -u normal 'Batterie en décharge'",
-            "on-charging": "notify-send -u normal 'Batterie en charge'"
+            //"on-discharging": "notify-send -u normal 'Batterie en décharge'",
+            //"on-charging": "notify-send -u normal 'Batterie en charge'"
         },
         // Affichage (dans la barre et info-bulle)
-        "format": "{icon}{capacity}%",
+        "format": "{icon}{capacity}% ",
         "tooltip": true,
         "format-time": "{H}h {m}mn",
         // Affichage icône selon état de la batterie
