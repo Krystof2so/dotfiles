@@ -29,6 +29,7 @@ if needs_global_update; then
   source "$HOME/dotfiles/zsh/tools/zimfw.zsh"
   source "$HOME/dotfiles/zsh/tools/rust.zsh"
   source "$HOME/dotfiles/zsh/tools/python.zsh"
+  source "$HOME/dotfiles/zsh/tools/zk.zsh"
   date +%s >| "$HOME/.dotfiles-auto-update"  # Met à jour le fichier central
   echo "\n ✅ Toutes les mises à jour sont terminées."
 fi

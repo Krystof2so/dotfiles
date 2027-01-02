@@ -27,8 +27,11 @@ alias gdf='git diff'
 alias glog='git log'
 alias gst='git status'
 
-## Zimfw
+## Mises à jour à la demande 
+# Zimfw
 alias zimup='zimfw update'
+# zk 
+alias zkup='source ~/dotfiles/zsh/tools/zk.zsh'
 
 ## Aptitude
 alias apti='sudo aptitude'
